@@ -14,16 +14,16 @@ public class InMemoryTokenStore {
     private final Map<String, Long> tokenToUser = new ConcurrentHashMap<>();
 
     public String issueToken(long userId) {
-        // TODO: generate a random token and store mapping
-        return null;
+        String token = UUID.randomUUID().toString();
+        tokenToUser.put(token, userId);
+        return token;
     }
 
     public Optional<Long> resolveUserId(String token) {
-        // TODO: return userId for the given token
-        return Optional.empty();
+        return Optional.ofNullable(tokenToUser.get(token));
     }
 
     public void revoke(String token) {
-        // TODO: remove token mapping
+        tokenToUser.remove(token);
     }
 }

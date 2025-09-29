@@ -19,22 +19,22 @@ public class AuthService {
     }
 
     public Optional<User> register(String email, String rawPassword, String displayName) {
-        // TODO: if email exists -> return Optional.empty()
-        // else create user with hashed password
-        return Optional.empty();
+        if (users.findByEmail(email).isPresent()) return Optional.empty();
+        String hash = hasher.hash(rawPassword);
+        return Optional.of(users.saveNew(email, hash, displayName));
     }
 
     public Optional<String> login(String email, String rawPassword) {
-        // TODO: verify password; if OK, issue token; else empty
-        return Optional.empty();
+        return users.findByEmail(email)
+                .filter(u -> u.getPasswordHash().equals(hasher.hash(rawPassword)))
+                .map(u -> tokens.issueToken(u.getId()));
     }
 
     public Optional<User> profile(String token) {
-        // TODO: resolve token to userId and return user
-        return Optional.empty();
+        return tokens.resolveUserId(token).flatMap(users::findById);
     }
 
     public void logout(String token) {
-        // TODO: revoke token (optional)
+        tokens.revoke(token);
     }
 }

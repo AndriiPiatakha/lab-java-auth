@@ -10,7 +10,14 @@ import java.security.MessageDigest;
 public class PasswordHasher {
 
     public String hash(String raw) {
-        // TODO: implement SHA-256 hashing and return hex string
-        return null;
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] bytes = md.digest(raw.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder(bytes.length * 2);
+            for (byte b : bytes) sb.append(String.format("%02x", b));
+            return sb.toString();
+        } catch (Exception e) {
+            throw new IllegalStateException("Hashing failed", e);
+        }
     }
 }

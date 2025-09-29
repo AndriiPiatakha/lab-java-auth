@@ -18,12 +18,18 @@ public class InMemoryUserStore {
     private final AtomicLong seq = new AtomicLong(0);
 
     public Optional<User> findByEmail(String email) {
-        // TODO: return user by email
-        return Optional.empty();
+        return Optional.ofNullable(byEmail.get(email));
     }
 
     public User saveNew(String email, String passwordHash, String displayName) {
-        // TODO: create new user with unique id; store in both maps; return saved user
-        return null;
+        long id = seq.incrementAndGet();
+        User u = new User(id, email, passwordHash, displayName);
+        byId.put(id, u);
+        byEmail.put(email, u);
+        return u;
+    }
+
+    public Optional<User> findById(long id) {
+        return Optional.ofNullable(byId.get(id));
     }
 }
